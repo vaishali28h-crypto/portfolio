@@ -1,0 +1,7 @@
+# Netlify reads this file, so nothing needs to be typed into its build settings.
+[build]
+  command = "npm run build:netlify"
+  publish = "dist/vaishali-portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "24"

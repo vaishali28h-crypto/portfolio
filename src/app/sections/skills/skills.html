@@ -1,0 +1,70 @@
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills, and where I used them</h2>
+    <p class="hint">
+      Each dot is a project or course that used the skill.
+      <span class="wide">Choose a skill to follow it across.</span>
+    </p>
+
+    <div class="scroller" tabindex="0" role="region" aria-label="Skills table">
+      <table #table [class.seen]="seen()">
+        <thead>
+          <tr>
+            <th scope="col">Skill</th>
+            @for (column of columns; track column.id) {
+              <th scope="col">{{ column.label }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (skill of skills; track skill.name; let row = $index) {
+            <tr
+              [class.picked]="picked() === skill.name"
+              [class.dim]="picked() && picked() !== skill.name"
+            >
+              <th scope="row">
+                <button
+                  type="button"
+                  [attr.aria-pressed]="picked() === skill.name"
+                  (click)="toggle(skill.name)"
+                >
+                  {{ skill.name }}
+                </button>
+              </th>
+              @for (column of columns; track column.id; let col = $index) {
+                <td>
+                  @if (skill.usedIn.includes(column.id)) {
+                    <span class="pop" [style.animation-delay.ms]="150 + row * 90 + col * 50">
+                      <span class="dot" [style.background]="column.colour"></span>
+                    </span>
+                    <span class="visually-hidden">Used</span>
+                  } @else {
+                    <span class="none"></span>
+                    <span class="visually-hidden">Not used</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="list">
+      @for (skill of skills; track skill.name) {
+        <li>
+          <h3>{{ skill.name }}</h3>
+          <div class="tags">
+            @for (column of columns; track column.id) {
+              @if (skill.usedIn.includes(column.id)) {
+                <span><i [style.background]="column.colour"></i>{{ column.label }}</span>
+              }
+            }
+          </div>
+        </li>
+      }
+    </ul>
+
+    <p class="more">Also in my toolkit: {{ otherSkills }}.</p>
+  </div>
+</section>

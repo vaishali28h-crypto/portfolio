@@ -1,0 +1,81 @@
+section {
+  padding-block: 120px;
+}
+
+.road {
+  position: relative;
+  height: 84px;
+  margin: 28px 0 36px;
+  overflow: hidden;
+}
+
+.road::before,
+.road::after {
+  content: '';
+  position: absolute;
+}
+
+.road::before {
+  inset: auto 0 0;
+  height: 30px;
+  border-radius: 15px;
+  background: #ddd6ee;
+}
+
+.road::after {
+  inset: auto 20px 13px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px);
+}
+
+.car {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 62%;
+  animation: drive 16s linear infinite;
+}
+
+@keyframes drive {
+  from {
+    left: -70px;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 40px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.when {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+h3 {
+  margin-top: 16px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  section {
+    padding-block: 88px;
+  }
+}

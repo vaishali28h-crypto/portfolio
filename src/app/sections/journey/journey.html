@@ -1,0 +1,51 @@
+<div id="top" class="sky">
+  <div class="wrap trip">
+    <div class="city">
+      @if (cityState() !== 'ready') {
+        <img class="still" src="images/city.webp" alt="" width="1600" height="1400" />
+      }
+      <canvas
+        #city
+        role="img"
+        aria-label="A 3D city with six landmarks, one for each project. It moves to each project as you scroll."
+        [class.ready]="cityState() === 'ready'"
+      ></canvas>
+      @if (active() && cityState() === 'ready') {
+        <button type="button" class="overview" (click)="toStart()">See the whole city</button>
+      }
+    </div>
+
+    <section class="intro" aria-label="Introduction">
+      <h1>
+        <span>{{ site.name }}</span>
+      </h1>
+      <p class="lead">I build with data. This little city is my work so far.</p>
+      <p class="about">
+        B.Tech Computer Science student at Alliance University, Bengaluru, specialising in data
+        analytics. Graduating in 2027.
+      </p>
+      <div class="actions">
+        <button type="button" class="button" (click)="goTo(projects[0].id)">Take the tour</button>
+        <a class="resume" [href]="site.resumeFile" download>Download resume</a>
+      </div>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      @for (project of projects; track project.id) {
+        <article #stop class="stop" [class.active]="active() === project.id">
+          <div class="tile" [style.background]="project.colour">
+            <app-project-icon [id]="project.id" />
+          </div>
+          <h2>{{ project.title }}</h2>
+          <p class="description">{{ project.description }}</p>
+          @if (project.tools) {
+            <p class="tools">{{ project.tools }}</p>
+          }
+          @if (project.repoUrl) {
+            <a [href]="project.repoUrl" target="_blank" rel="noopener">View code</a>
+          }
+        </article>
+      }
+    </section>
+  </div>
+</div>

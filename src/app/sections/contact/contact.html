@@ -1,0 +1,102 @@
+<section id="contact">
+  <div class="wrap columns">
+    <div>
+      <h2>Let’s talk data</h2>
+      <p class="lead">I’m looking for data analyst internships and graduate roles.</p>
+      <a class="email" [href]="'mailto:' + site.email">{{ site.email }}</a>
+      <div class="links">
+        @if (site.linkedInUrl) {
+          <a [href]="site.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+        }
+        @if (site.gitHubUrl) {
+          <a [href]="site.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
+        }
+        <a [href]="site.resumeFile" download>Resume</a>
+        <a href="#top">Back to the city</a>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="contact-name">Your name</label>
+        <input
+          id="contact-name"
+          type="text"
+          autocomplete="name"
+          formControlName="name"
+          aria-describedby="error-name"
+          [attr.aria-invalid]="invalid('name')"
+        />
+        <p id="error-name" class="error">
+          @if (invalid('name')) {
+            Enter your name.
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="contact-email">Your email</label>
+        <input
+          id="contact-email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          aria-describedby="error-email"
+          [attr.aria-invalid]="invalid('email')"
+        />
+        <p id="error-email" class="error">
+          @if (invalid('email')) {
+            Enter an email address like name&#64;example.com.
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          rows="5"
+          formControlName="message"
+          aria-describedby="error-message"
+          [attr.aria-invalid]="invalid('message')"
+        ></textarea>
+        <p id="error-message" class="error">
+          @if (invalid('message')) {
+            Write a short message.
+          }
+        </p>
+      </div>
+
+      <button type="submit" class="button" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+      </button>
+
+      <p class="status" role="status">
+        @switch (status()) {
+          @case ('sent') {
+            Message sent. I’ll reply by email.
+          }
+          @case ('mail-app') {
+            Your email app should now be open with the message ready. Press send there, or write to
+            {{ site.email }}.
+          }
+          @case ('error') {
+            The message didn’t send. Check your connection and try again, or write to
+            {{ site.email }}.
+          }
+        }
+      </p>
+    </form>
+  </div>
+
+  <div class="bars" aria-hidden="true">
+    @for (bar of bars; track $index) {
+      <span
+        [style.height.%]="bar.height"
+        [style.background]="bar.colour"
+        [style.animation-duration.s]="bar.seconds"
+        [style.animation-delay.s]="bar.delay"
+      ></span>
+    }
+  </div>
+</section>

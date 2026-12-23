@@ -1,0 +1,69 @@
+<section id="certificates">
+  <div class="wrap">
+    <h2>Certificates</h2>
+    <div class="grid">
+      @for (item of certificates; track item.title) {
+        <article class="item">
+          <button type="button" class="frame" tabindex="-1" (click)="open(item)">
+            <img
+              [src]="small(item)"
+              [srcset]="small(item) + ' 700w, ' + item.image + ' ' + item.width + 'w'"
+              sizes="(max-width: 960px) 100vw, 610px"
+              [alt]="item.alt"
+              [attr.width]="item.width"
+              [attr.height]="item.height"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+          <button
+            type="button"
+            class="view"
+            [attr.aria-label]="'View certificate: ' + item.title"
+            (click)="open(item)"
+          >
+            View certificate
+          </button>
+        </article>
+      }
+    </div>
+    <p class="also"><strong>Also completed:</strong> {{ alsoCompleted }}</p>
+  </div>
+</section>
+
+<dialog
+  #dialog
+  aria-labelledby="certificate-title"
+  (click)="onDialogClick($event)"
+  (close)="preview.set(null)"
+>
+  @if (preview(); as item) {
+    <div class="sheet">
+      <div class="top">
+        <h3 id="certificate-title">{{ item.title }}</h3>
+        <button type="button" class="close" aria-label="Close preview" (click)="close()">
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+      </div>
+      <img
+        [src]="item.image"
+        [alt]="item.alt"
+        [attr.width]="item.width"
+        [attr.height]="item.height"
+      />
+    </div>
+  }
+</dialog>

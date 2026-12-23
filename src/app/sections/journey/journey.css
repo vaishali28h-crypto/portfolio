@@ -1,0 +1,251 @@
+.sky {
+  background: linear-gradient(180deg, #fdf3ef 0%, #f9e4ea 38%, #e9e3f8 100%);
+  overflow: clip;
+}
+
+.trip {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  column-gap: 24px;
+}
+
+/* The city stays on screen while the text scrolls past it */
+.city {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  margin-right: calc((100vw - min(100vw, var(--page))) / -2 - var(--gutter));
+  mask-image: linear-gradient(90deg, transparent, #000 16%);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  opacity: 0;
+}
+
+canvas.ready {
+  opacity: 1;
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.overview {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 16px/1.4 var(--body);
+  cursor: pointer;
+}
+
+.overview:hover {
+  color: var(--accent);
+}
+
+.intro {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--header);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+h1 {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  font-size: clamp(64px, 8.6vw, 122px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+h1 span {
+  display: inline-block;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.lead {
+  max-width: 22ch;
+  margin-top: 20px;
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.28;
+}
+
+.about {
+  max-width: 40ch;
+  margin-top: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 30px;
+}
+
+.resume {
+  padding: 12px 0;
+  font-weight: 600;
+}
+
+.stop {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  transition: transform 0.5s var(--spring);
+}
+
+.active .tile {
+  transform: scale(1.25) rotate(-6deg);
+}
+
+.stop h2 {
+  margin-top: 22px;
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.06;
+}
+
+.stop p {
+  max-width: 42ch;
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.stop .description {
+  white-space: pre-line;
+}
+
+.stop .tools {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stop a {
+  margin-top: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) and (orientation: portrait) {
+  .sky {
+    background: #fbeaec;
+  }
+
+  .trip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .city {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+    height: 50vh;
+    height: 50svh;
+    margin-inline: calc(var(--gutter) * -1);
+    background: #fbeaec;
+    mask-image: none;
+  }
+
+  /* Leaves room for the menu bar above the landmarks */
+  canvas,
+  .still {
+    top: 40px;
+    height: calc(100% - 40px);
+  }
+
+  .intro {
+    min-height: 0;
+    padding: 16px 0 56px;
+  }
+
+  .stop {
+    min-height: 50vh;
+    min-height: 50svh;
+    padding: 24px 0;
+    /* Stops just below the city, which covers the top half on phones */
+    scroll-margin-top: calc(50svh - var(--header));
+  }
+
+  .overview {
+    right: 16px;
+    bottom: 12px;
+  }
+}
+
+/* Phones held sideways: text and city side by side, with smaller type */
+@media (max-height: 520px) and (orientation: landscape) {
+  .intro {
+    padding-bottom: 24px;
+  }
+  h1 {
+    font-size: 56px;
+  }
+  .lead {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+  .about {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .actions {
+    margin-top: 16px;
+  }
+  .stop {
+    min-height: 100vh;
+    padding: calc(var(--header) + 12px) 0 24px;
+  }
+  .tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .stop h2 {
+    margin-top: 14px;
+    font-size: 26px;
+  }
+  .stop p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
